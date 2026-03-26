@@ -1,0 +1,69 @@
+╔══════════════════════════════════════════════════════════════╗
+║          FastNoteV1 — GitHub Actions APK Rehberi            ║
+║          Geliştirici: Emre YILMAZ  |  V1.09                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+Bu klasörü GitHub'a yükle → Actions otomatik APK derler → İndir
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ADIM 1 — GitHub'da yeni repo oluştur
+──────────────────────────────────────
+1. github.com → giriş yap
+2. Sağ üst "+" → "New repository"
+3. Repository name: FastNoteV1
+4. Public seç (önemli — private'da Actions dakika limiti var)
+5. "Create repository" tıkla
+
+ADIM 2 — Dosyaları yükle
+──────────────────────────────────────
+Yöntem A (kolay — web üzerinden):
+  1. Repo sayfasında "uploading an existing file" linkine tıkla
+  2. Bu ZIP'in içindeki TÜM dosya ve klasörleri sürükle-bırak
+     (klasör yapısını koruyarak yüklemek için zip'i aç, hepsini seç)
+  3. "Commit changes" tıkla
+
+Yöntem B (Git ile):
+  git clone https://github.com/KULLANICI_ADIN/FastNoteV1.git
+  → Bu klasörün içindekileri kopyala
+  git add .
+  git commit -m "FastNoteV1 ilk sürüm"
+  git push
+
+ADIM 3 — APK derleniyor (otomatik)
+──────────────────────────────────────
+Push yaptıktan sonra:
+  1. Repo sayfasında "Actions" sekmesine tıkla
+  2. "FastNoteV1 APK Derle" workflow'u görürsün
+  3. Sarı ● = derleniyor (~3-5 dakika)
+  4. Yeşil ✓ = bitti!
+
+ADIM 4 — APK'yı indir
+──────────────────────────────────────
+  1. Actions → tamamlanan workflow'a tıkla
+  2. En altta "Artifacts" bölümünde:
+     "FastNoteV1-v1.09-APK" → tıkla → ZIP indir
+  3. ZIP'i aç → app-debug.apk çıkar
+
+ADIM 5 — Telefona yükle
+──────────────────────────────────────
+  1. APK'yı telefona aktar (WhatsApp, Drive, USB, email)
+  2. Telefonda APK'ya dokun
+  3. "Bilinmeyen kaynak" uyarısı çıkarsa:
+     Ayarlar → Güvenlik → "Bu kaynaktan izin ver" → Aç
+  4. Yükle → Bitti! ⚡
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SORUN GİDERME
+
+Workflow kırmızı ✗ olursa:
+  → Actions → başarısız iş → log'a bak
+  → Genellikle ağ gecikmesi, tekrar çalıştır:
+     Actions → Re-run jobs → Re-run all jobs
+
+APK telefona yüklenmiyor:
+  → Ayarlar → Uygulamalar → Özel uygulama erişimi
+    → Bilinmeyen uygulamaları yükle → tarayıcına izin ver
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
