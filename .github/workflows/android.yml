@@ -24,3 +24,9 @@ jobs:
       run: chmod +x gradlew
     - name: Build with Gradle
       run: ./gradlew build
+      
+- name: gradlew içeriğini göster
+  run: cat gradlew
+
+  - name: Java versiyon
+  run: java -version
