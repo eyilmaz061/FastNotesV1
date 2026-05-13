@@ -1,0 +1,37 @@
+```
+# Android build outputs
+*.apk
+*.aar
+*.so
+*.dex
+
+# Android build directories
+build/
+.gradle/
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+*.iws
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Python artifacts (if any)
+*.pyc
+__pycache__/
+
+# Node dependencies (if any)
+node_modules/
+
+# Compiled Java
+*.class
+```

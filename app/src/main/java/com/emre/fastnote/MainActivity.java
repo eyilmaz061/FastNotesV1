@@ -23,8 +23,11 @@ public class MainActivity extends Activity {
     private static final String APP_URL =
         "https://script.google.com/macros/s/AKfycbwBQEM_lQn_OJ4Y7AXw-tE5ma_JWlshuD-iFhAKbhyBfpSiBREWKgntW2qbOBnd_ShR/exec";
 
+    private static final int FILE_CHOOSER_REQUEST = 1;
+
     private WebView webView;
     private ProgressBar progressBar;
+    private android.webkit.ValueCallback<Uri[]> filePathCallbackLocal;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -108,6 +111,43 @@ public class MainActivity extends Activity {
                 progressBar.setVisibility(p < 100 ? View.VISIBLE : View.GONE);
                 progressBar.setProgress(p);
             }
+
+            @Override
+            public void onPermissionRequest(android.webkit.PermissionRequest request) {
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+                    String[] resources = request.getResources();
+                    for (String resource : resources) {
+                        if (resource.equals(android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE) ||
+                            resource.equals(android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+                            request.grant(resources);
+                            return;
+                        }
+                    }
+                    request.deny();
+                }
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView webView, android.webkit.ValueCallback<Uri[]> filePathCallback,
+                                             android.webkit.WebChromeClient.FileChooserParams fileChooserParams) {
+                if (filePathCallbackLocal != null) {
+                    filePathCallbackLocal.onReceiveValue(null);
+                }
+                filePathCallbackLocal = filePathCallback;
+
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+                String[] mimeTypes = fileChooserParams.getAcceptTypes();
+                if (mimeTypes != null && mimeTypes.length > 0 && !mimeTypes[0].equals("*/*")) {
+                    intent.setType(mimeTypes[0]);
+                } else {
+                    intent.setType("*/*");
+                }
+
+                startActivityForResult(Intent.createChooser(intent, "Dosya Seç"), FILE_CHOOSER_REQUEST);
+                return true;
+            }
         });
 
         webView.loadUrl(APP_URL);
@@ -120,6 +160,27 @@ public class MainActivity extends Activity {
             return true;
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+            if (filePathCallbackLocal == null) return;
+
+            Uri[] results = null;
+
+            if (resultCode == RESULT_OK && data != null) {
+                String dataString = data.getDataString();
+                if (dataString != null) {
+                    results = new Uri[]{Uri.parse(dataString)};
+                }
+            }
+
+            filePathCallbackLocal.onReceiveValue(results);
+            filePathCallbackLocal = null;
+        }
     }
 
     @Override protected void onResume()  { super.onResume();  webView.onResume();  CookieManager.getInstance().flush(); }
